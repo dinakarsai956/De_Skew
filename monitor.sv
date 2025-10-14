@@ -1,13 +1,7 @@
-//////////////////////////////////////////
-//
-//
-//
-//
-//
-//
-//
-//
-/////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////
+// Monitor class recieves the inputs through interface and they are sending
+// data to scoreboard class and reference class
+////////////////////////////////////////////////////////////////////////////
 
 class monitor;
   virtual de_skew des;
@@ -25,13 +19,10 @@ class monitor;
     tr = new();
     forever begin
       @(posedge des.i_clk);
-      tr.i_stream1 = des.cb.i_stream1;
-      tr.i_stream2 = des.cb.i_stream2;
-     // tr.i_test_mode <= des.cb.i_test_mode;
-     // tr.i_force_skew <= des.cb.i_force_skew;
-      tr.o_stream = des.cb.o_stream;
-      tr.o_aligned = des.cb.o_aligned;
-      //tr.o_error = des.cb.o_error;
+      tr.i_stream1 = des.mon_cb.i_stream1;
+      tr.i_stream2 = des.mon_cb.i_stream2;
+      tr.o_stream = des.mon_cb.o_stream;
+      tr.o_aligned = des.mon_cb.o_aligned;
       mbx1.put(tr);
       mbx2.put(tr);
       tr.display("MON");
